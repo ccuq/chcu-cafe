@@ -46,6 +46,18 @@ struct StarRating: View {
     private let spacing: CGFloat = 4
 
     var body: some View {
+        HStack(spacing: 12) {
+            stars
+            // Note en chiffres, à droite des étoiles ; largeur fixe pour que rien ne bouge.
+            Text(starsLabel(halves: rating ?? 0))
+                .monospacedDigit()
+                .foregroundStyle(rating == nil ? AnyShapeStyle(.secondary) : AnyShapeStyle(HierarchicalShapeStyle.primary))
+                .frame(width: 36, alignment: .leading)
+                .accessibilityHidden(true)
+        }
+    }
+
+    private var stars: some View {
         HStack(spacing: spacing) {
             ForEach(1...5, id: \.self) { star in
                 Image(systemName: symbol(for: star))
