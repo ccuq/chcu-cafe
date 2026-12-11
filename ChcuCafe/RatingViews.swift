@@ -22,6 +22,8 @@ struct AppreciationPicker: View {
                 } label: {
                     FaceIcon(appreciation: item, size: 40, filled: selection == item)
                         .opacity(selection == nil || selection == item ? 1 : 0.35)
+                        // Tout le disque est cliquable, y compris l'intérieur transparent d'un visage non sélectionné.
+                        .contentShape(Circle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(selection == item ? .isSelected : [])
