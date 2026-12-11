@@ -38,15 +38,6 @@ enum Appreciation: String, CaseIterable, Codable {
         case .bad: "À éviter"
         }
     }
-
-    /// Symboles provisoires : les visages définitifs (souriant, neutre, triste) seront dessinés pour l'appli.
-    var symbol: String {
-        switch self {
-        case .good: "face.smiling"
-        case .neutral: "face.dashed"
-        case .bad: "face.dashed.fill"
-        }
-    }
 }
 
 /// Fiche d'un café en grain.

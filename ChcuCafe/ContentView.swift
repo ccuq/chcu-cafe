@@ -1,25 +1,29 @@
 import SwiftData
 import SwiftUI
 
-/// Liste à gauche et fiche à droite sur Mac (et iPad), liste puis fiche en plein écran sur iPhone.
+/// Liste à gauche et fiche à droite sur Mac, liste puis fiche en plein écran sur iPhone.
 struct ContentView: View {
     let iCloudActive: Bool
 
     @Environment(\.modelContext) private var context
     @Query(sort: \Coffee.name) private var coffees: [Coffee]
     @State private var selection: Coffee?
+    @State private var coffeeToDelete: Coffee?
 
     var body: some View {
         NavigationSplitView {
             List(coffees, selection: $selection) { coffee in
-                VStack(alignment: .leading) {
-                    Text(coffee.name)
-                    if let roaster = coffee.roaster {
-                        Text(roaster).font(.caption).foregroundStyle(.secondary)
+                CoffeeRow(coffee: coffee)
+                    .tag(coffee)
+                    .swipeActions(edge: .trailing) {
+                        Button("Supprimer", role: .destructive) { coffeeToDelete = coffee }
                     }
-                }
-                .tag(coffee)
             }
+            #if os(macOS)
+            .onDeleteCommand {
+                if let selection { coffeeToDelete = selection }
+            }
+            #endif
             .overlay {
                 if coffees.isEmpty {
                     ContentUnavailableView(
@@ -32,7 +36,7 @@ struct ContentView: View {
             .navigationTitle("Cafés")
         } detail: {
             if let coffee = selection {
-                Text(coffee.name).font(.title)
+                CoffeeDetailView(coffee: coffee) { coffeeToDelete = coffee }
             } else {
                 ContentUnavailableView("Aucun café sélectionné", systemImage: "cup.and.saucer")
             }
@@ -44,12 +48,31 @@ struct ContentView: View {
                     .keyboardShortcut("n", modifiers: .command)
             }
         }
+        .confirmationDialog(
+            "Supprimer ce café ?",
+            isPresented: Binding(
+                get: { coffeeToDelete != nil },
+                set: { if !$0 { coffeeToDelete = nil } }
+            ),
+            titleVisibility: .visible,
+            presenting: coffeeToDelete
+        ) { coffee in
+            Button("Supprimer", role: .destructive) { delete(coffee) }
+        } message: { coffee in
+            Text("« \(coffee.name) » sera supprimé sur tous vos appareils.")
+        }
     }
 
     private func addCoffee() {
         let coffee = Coffee(name: String(localized: "Nouveau café"))
         context.insert(coffee)
         selection = coffee
+    }
+
+    private func delete(_ coffee: Coffee) {
+        if selection == coffee { selection = nil }
+        context.delete(coffee)
+        coffeeToDelete = nil
     }
 }
 
