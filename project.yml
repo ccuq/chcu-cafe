@@ -51,6 +51,8 @@ targets:
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         SWIFT_VERSION: "5.0"
+        # Extrait automatiquement les textes de l'interface vers le String Catalog.
+        SWIFT_EMIT_LOC_STRINGS: YES
         # Bac à sable de l'appli Mac : accès réseau (iCloud), fichiers choisis par l'utilisateur, appareil photo, Photos.
         ENABLE_APP_SANDBOX[sdk=macosx*]: YES
         ENABLE_OUTGOING_NETWORK_CONNECTIONS[sdk=macosx*]: YES
