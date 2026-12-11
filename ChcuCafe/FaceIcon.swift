@@ -39,9 +39,11 @@ struct FaceIcon: View {
     let appreciation: Appreciation
     var size: CGFloat = 32
     var filled = true
+    /// Couleur imposée (visage grisé d'un café sans appréciation) ; par défaut, celle de l'appréciation.
+    var tint: Color?
 
     var body: some View {
-        let color = appreciation.color
+        let color = tint ?? appreciation.color
         ZStack {
             Circle()
                 .fill(color.opacity(filled ? 0.18 : 0))

@@ -102,9 +102,12 @@ struct StarRating: View {
 }
 
 /// Visage et note d'un café, pour les lignes de la liste.
+/// Sans appréciation ni note, un visage et une étoile grisés (« 0,0 ») tiennent la place.
 /// Les deux emplacements ont une largeur fixe : rien ne bouge quand la note ou l'appréciation change.
 struct RatingSummary: View {
     let coffee: Coffee
+
+    private var placeholder: Color { Color.secondary.opacity(0.5) }
 
     var body: some View {
         HStack(spacing: 8) {
@@ -112,16 +115,19 @@ struct RatingSummary: View {
                 if let appreciation = coffee.appreciation {
                     FaceIcon(appreciation: appreciation, size: 20)
                 } else {
-                    Color.clear
+                    FaceIcon(appreciation: .neutral, size: 20, filled: false, tint: placeholder)
+                        .accessibilityHidden(true)
                 }
             }
             .frame(width: 20, height: 20)
 
             HStack(spacing: 2) {
-                if let rating = coffee.rating {
-                    Image(systemName: "star.fill").foregroundStyle(Color.yellow)
-                    Text(starsLabel(halves: rating)).monospacedDigit()
-                }
+                let rated = coffee.rating != nil
+                Image(systemName: "star.fill")
+                    .foregroundStyle(rated ? Color.yellow : placeholder)
+                Text(starsLabel(halves: coffee.rating ?? 0))
+                    .monospacedDigit()
+                    .foregroundStyle(rated ? Color.primary : placeholder)
             }
             .font(.caption)
             .frame(width: 40, alignment: .leading)
