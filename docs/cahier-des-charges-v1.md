@@ -47,7 +47,7 @@ Photos :
 ## Liste, tri et filtres
 - Chaque ligne : vignette du recto, nom, torréfacteur, origine, visage, étoiles.
 - Tri par nom, par origine (puis nom) ou par note (meilleure en premier, non notés à la fin). Dernier tri conservé.
-- Filtres combinables, multi-valeurs : appréciation, torréfaction, origine, type.
+- Filtres combinables, multi-valeurs : appréciation, torréfaction, origine, type, décaféiné (oui / non).
 - Filtres actifs visibles en haut de liste, effaçables d'un appui.
 - iPhone : liste puis fiche en plein écran. Mac : liste à gauche, fiche à droite, ⌘N pour un nouveau café, Suppr avec confirmation.
 
