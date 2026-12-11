@@ -5,6 +5,11 @@ func starsText(halves: Int) -> String {
     (Double(halves) / 2).formatted(.number.precision(.fractionLength(0...1)))
 }
 
+/// Même note, toujours avec une décimale (« 4,0 », « 3,5 ») pour que la largeur du texte ne change pas.
+func starsLabel(halves: Int) -> String {
+    (Double(halves) / 2).formatted(.number.precision(.fractionLength(1)))
+}
+
 /// Trois visages : un seul actif, un nouvel appui sur le visage actif le désélectionne.
 struct AppreciationPicker: View {
     @Binding var selection: Appreciation?
@@ -95,21 +100,29 @@ struct StarRating: View {
 }
 
 /// Visage et note d'un café, pour les lignes de la liste.
+/// Les deux emplacements ont une largeur fixe : rien ne bouge quand la note ou l'appréciation change.
 struct RatingSummary: View {
     let coffee: Coffee
 
     var body: some View {
-        HStack(spacing: 6) {
-            if let appreciation = coffee.appreciation {
-                FaceIcon(appreciation: appreciation, size: 20)
-            }
-            if let rating = coffee.rating {
-                HStack(spacing: 1) {
-                    Image(systemName: "star.fill").foregroundStyle(Color.yellow)
-                    Text(starsText(halves: rating))
+        HStack(spacing: 8) {
+            Group {
+                if let appreciation = coffee.appreciation {
+                    FaceIcon(appreciation: appreciation, size: 20)
+                } else {
+                    Color.clear
                 }
-                .font(.caption)
             }
+            .frame(width: 20, height: 20)
+
+            HStack(spacing: 2) {
+                if let rating = coffee.rating {
+                    Image(systemName: "star.fill").foregroundStyle(Color.yellow)
+                    Text(starsLabel(halves: rating)).monospacedDigit()
+                }
+            }
+            .font(.caption)
+            .frame(width: 40, alignment: .leading)
         }
     }
 }
