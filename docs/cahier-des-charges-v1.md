@@ -24,7 +24,7 @@ Seul le nom est obligatoire ; tout le reste peut être complété plus tard. Cr�
 | Torréfaction | Choix : claire, moyenne, foncée | Facultatif |
 | Type | Choix : arabica, robusta, mélange | Facultatif |
 | Décaféiné | Interrupteur oui / non | Non par défaut |
-| Intensité | Nombre, facultatif | Valeur du paquet, échelle du paquet en option (affichage « 8/12 » ou « 8 ») |
+| Intensité | Nombre, facultatif | Valeur du paquet, échelle du paquet en option |
 | Photo recto | Appareil photo ou Photos | Facultative |
 | Photo verso | Appareil photo ou Photos | Facultative |
 | Appréciation | Trois visages | Voir ci-dessous |
@@ -67,3 +67,4 @@ Photos :
 - Recherche par nom dans la liste.
 - Torréfaction plus fine (niveau moyenne-foncée).
 - Fichier de sauvegarde exportable par le menu de partage, en complément d'iCloud.
+- Affichage de l'intensité avec l'échelle du paquet (« 8/12 » ou « 8 »).

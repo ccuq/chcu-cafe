@@ -30,7 +30,7 @@ Détail dans [docs/installation.md](docs/installation.md).
 
 ## État
 
-Fiche café complète (saisie, photos recto et verso, appréciation, note, suppression) et liste. Restent à faire pour la V1 : tri, filtres, intensité affichée « 8/12 » et Réglages (état d'iCloud).
+Version fonctionnelle sur iPhone et sur Mac : fiche café complète (saisie, photos recto et verso, appréciation, note par demi-étoile, suppression), liste avec tri et filtres, Réglages (état d'iCloud). L'affichage de l'intensité sous la forme « 8/12 » est prévu dans une version ultérieure.
 
 ## Licence
 

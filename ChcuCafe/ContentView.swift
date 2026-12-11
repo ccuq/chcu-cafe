@@ -6,9 +6,22 @@ struct ContentView: View {
     let iCloudActive: Bool
 
     @Environment(\.modelContext) private var context
-    @Query(sort: \Coffee.name) private var coffees: [Coffee]
+    @Query private var coffees: [Coffee]
+    /// Dernier tri choisi, conservé d'un lancement à l'autre.
+    @AppStorage("sortOption") private var sortOption = SortOption.name
+    @State private var filter = CoffeeFilter()
     @State private var selection: Coffee?
     @State private var coffeeToDelete: Coffee?
+    @State private var showFilters = false
+    @State private var showSettings = false
+
+    private var displayedCoffees: [Coffee] {
+        sortOption.sorted(coffees.filter(filter.matches))
+    }
+
+    private var originValues: [String] {
+        Array(Set(coffees.compactMap(\.origin))).sorted()
+    }
 
     /// Café sélectionné s'il existe toujours : un café supprimé depuis un autre appareil (iCloud)
     /// disparaît de la liste, et la fiche ne doit plus l'afficher.
@@ -19,7 +32,7 @@ struct ContentView: View {
 
     var body: some View {
         NavigationSplitView {
-            List(coffees, selection: $selection) { coffee in
+            List(displayedCoffees, selection: $selection) { coffee in
                 CoffeeRow(coffee: coffee)
                     .tag(coffee)
                     .swipeActions(edge: .trailing) {
@@ -38,6 +51,19 @@ struct ContentView: View {
                         systemImage: "cup.and.saucer",
                         description: Text("Ajoutez un café avec le bouton +.")
                     )
+                } else if displayedCoffees.isEmpty {
+                    ContentUnavailableView {
+                        Label("Aucun résultat", systemImage: "line.3.horizontal.decrease.circle")
+                    } description: {
+                        Text("Aucun café ne correspond aux filtres.")
+                    } actions: {
+                        Button("Effacer les filtres") { filter.clear() }
+                    }
+                }
+            }
+            .safeAreaInset(edge: .top, spacing: 0) {
+                if filter.isActive {
+                    ActiveFiltersBar(filter: $filter)
                 }
             }
             .navigationTitle("Cafés")
@@ -48,12 +74,37 @@ struct ContentView: View {
                 ContentUnavailableView("Aucun café sélectionné", systemImage: "cup.and.saucer")
             }
         }
-        // Barre d'outils posée sur l'ensemble de la fenêtre, pour que le + reste visible sur Mac.
+        // Barre d'outils posée sur l'ensemble de la fenêtre, pour que les boutons restent visibles sur Mac.
         .toolbar {
-            ToolbarItem(placement: .primaryAction) {
+            ToolbarItem(placement: .navigation) {
+                Button("Réglages", systemImage: "gearshape") { showSettings = true }
+            }
+            ToolbarItemGroup(placement: .primaryAction) {
+                Menu {
+                    Picker("Tri", selection: $sortOption) {
+                        ForEach(SortOption.allCases) { option in
+                            Text(option.label).tag(option)
+                        }
+                    }
+                    .pickerStyle(.inline)
+                } label: {
+                    Label("Trier", systemImage: "arrow.up.arrow.down")
+                }
+                Button(
+                    "Filtres",
+                    systemImage: filter.isActive
+                        ? "line.3.horizontal.decrease.circle.fill"
+                        : "line.3.horizontal.decrease.circle"
+                ) { showFilters = true }
                 Button("Ajouter", systemImage: "plus", action: addCoffee)
                     .keyboardShortcut("n", modifiers: .command)
             }
+        }
+        .sheet(isPresented: $showFilters) {
+            FilterSheet(filter: $filter, origins: originValues)
+        }
+        .sheet(isPresented: $showSettings) {
+            SettingsSheet(iCloudActive: iCloudActive)
         }
         .onChange(of: coffees.count) {
             // Oublie la sélection d'un café qui a disparu.
