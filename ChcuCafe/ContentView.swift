@@ -10,6 +10,13 @@ struct ContentView: View {
     @State private var selection: Coffee?
     @State private var coffeeToDelete: Coffee?
 
+    /// Café sélectionné s'il existe toujours : un café supprimé depuis un autre appareil (iCloud)
+    /// disparaît de la liste, et la fiche ne doit plus l'afficher.
+    private var selectedCoffee: Coffee? {
+        guard let selection else { return nil }
+        return coffees.first { $0.persistentModelID == selection.persistentModelID }
+    }
+
     var body: some View {
         NavigationSplitView {
             List(coffees, selection: $selection) { coffee in
@@ -35,7 +42,7 @@ struct ContentView: View {
             }
             .navigationTitle("Cafés")
         } detail: {
-            if let coffee = selection {
+            if let coffee = selectedCoffee {
                 CoffeeDetailView(coffee: coffee) { coffeeToDelete = coffee }
             } else {
                 ContentUnavailableView("Aucun café sélectionné", systemImage: "cup.and.saucer")
@@ -46,6 +53,14 @@ struct ContentView: View {
             ToolbarItem(placement: .primaryAction) {
                 Button("Ajouter", systemImage: "plus", action: addCoffee)
                     .keyboardShortcut("n", modifiers: .command)
+            }
+        }
+        .onChange(of: coffees.count) {
+            // Oublie la sélection d'un café qui a disparu.
+            if selection != nil, selectedCoffee == nil { selection = nil }
+            if let pending = coffeeToDelete,
+               !coffees.contains(where: { $0.persistentModelID == pending.persistentModelID }) {
+                coffeeToDelete = nil
             }
         }
         .confirmationDialog(
