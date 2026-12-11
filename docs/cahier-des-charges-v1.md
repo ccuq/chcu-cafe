@@ -23,6 +23,7 @@ Seul le nom est obligatoire ; tout le reste peut être complété plus tard. Cr�
 | Origine | Texte avec suggestions | Pays ou région, ou « Assemblage » |
 | Torréfaction | Choix : claire, moyenne, foncée | Facultatif |
 | Type | Choix : arabica, robusta, mélange | Facultatif |
+| Décaféiné | Interrupteur oui / non | Non par défaut |
 | Intensité | Nombre, facultatif | Valeur du paquet, échelle du paquet en option (affichage « 8/12 » ou « 8 ») |
 | Photo recto | Appareil photo ou Photos | Facultative |
 | Photo verso | Appareil photo ou Photos | Facultative |

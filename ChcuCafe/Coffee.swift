@@ -59,6 +59,8 @@ final class Coffee {
     var origin: String?
     var roastRaw: String?
     var kindRaw: String?
+    /// Décaféiné ou non (non par défaut).
+    var isDecaf: Bool = false
     /// Intensité inscrite sur le paquet, et échelle du paquet (par exemple 8 sur 12).
     var intensity: Int?
     var intensityScale: Int?
