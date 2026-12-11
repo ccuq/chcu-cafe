@@ -34,7 +34,7 @@ struct CoffeeRow: View {
                 }
             }
         }
-        .frame(width: 48, height: 48)
+        .frame(width: 42, height: 56)
         .clipShape(RoundedRectangle(cornerRadius: 8))
     }
 }

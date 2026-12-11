@@ -25,8 +25,9 @@ struct PhotoSlot: View {
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
             preview
-                .frame(maxWidth: .infinity)
-                .frame(height: 150)
+                // Format portrait : un paquet de 250 g est plus haut que large.
+                .aspectRatio(3 / 4, contentMode: .fit)
+                .frame(maxWidth: 160)
                 .clipShape(RoundedRectangle(cornerRadius: 10))
                 .dropDestination(for: Data.self) { items, _ in
                     guard let first = items.first else { return false }

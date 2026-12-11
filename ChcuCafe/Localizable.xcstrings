@@ -46,6 +46,15 @@
     "Cafés" : {
 
     },
+    "Cette image n'a pas pu être lue." : {
+
+    },
+    "Choisir dans Photos" : {
+
+    },
+    "Choisir un fichier…" : {
+
+    },
     "Claire" : {
 
     },
@@ -58,6 +67,9 @@
     "Échelle du paquet (ex. 12)" : {
 
     },
+    "Fermer" : {
+
+    },
     "Foncée" : {
 
     },
@@ -65,6 +77,9 @@
 
     },
     "Mélange" : {
+
+    },
+    "Modifier" : {
 
     },
     "Moyenne" : {
@@ -88,7 +103,22 @@
     "Nouveau café" : {
 
     },
+    "OK" : {
+
+    },
     "Origine" : {
+
+    },
+    "Photo impossible" : {
+
+    },
+    "Photos" : {
+
+    },
+    "Recto" : {
+
+    },
+    "Retirer la photo" : {
 
     },
     "Robusta" : {
@@ -113,6 +143,9 @@
 
     },
     "Type" : {
+
+    },
+    "Verso" : {
 
     }
   },
