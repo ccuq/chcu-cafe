@@ -48,11 +48,12 @@ struct StarRating: View {
     var body: some View {
         HStack(spacing: 12) {
             stars
-            // Note en chiffres, à droite des étoiles ; largeur fixe pour que rien ne bouge.
+            // Note en chiffres, à droite des étoiles ; toujours une décimale, donc toujours la même largeur.
             Text(starsLabel(halves: rating ?? 0))
                 .monospacedDigit()
+                .lineLimit(1)
+                .fixedSize()
                 .foregroundStyle(rating == nil ? AnyShapeStyle(.secondary) : AnyShapeStyle(HierarchicalShapeStyle.primary))
-                .frame(width: 36, alignment: .leading)
                 .accessibilityHidden(true)
         }
     }
@@ -115,7 +116,7 @@ struct StarRating: View {
 
 /// Visage et note d'un café, pour les lignes de la liste.
 /// Sans appréciation ni note, un visage et une étoile grisés (« 0,0 ») tiennent la place.
-/// Les deux emplacements ont une largeur fixe : rien ne bouge quand la note ou l'appréciation change.
+/// Le texte a toujours une décimale et des chiffres de même largeur : rien ne bouge quand la note change.
 /// Sur une ligne sélectionnée (fond bleu), tout passe en blanc pour rester lisible.
 struct RatingSummary: View {
     let coffee: Coffee
@@ -143,10 +144,12 @@ struct RatingSummary: View {
                     .foregroundStyle(rated ? (onAccent ? Color.white : Color.yellow) : placeholder)
                 Text(starsLabel(halves: coffee.rating ?? 0))
                     .monospacedDigit()
+                    .lineLimit(1)
+                    .fixedSize()
                     .foregroundStyle(rated ? AnyShapeStyle(HierarchicalShapeStyle.primary) : AnyShapeStyle(placeholder))
             }
             .font(.caption)
-            .frame(width: 40, alignment: .leading)
+            .fixedSize()
         }
     }
 }
