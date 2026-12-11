@@ -41,7 +41,7 @@ Photos :
 ## Appréciation et note
 - Appréciation : trois visages, un seul actif, un nouvel appui le désélectionne : souriant en vert (à racheter), neutre en orange (bof), triste en rouge (à éviter).
 - Visages en SF Symbols ou dessinés pour l'appli, pas d'émojis.
-- Note : de ½ à 5 étoiles, par demi-étoile (appui sur la moitié gauche ou droite d'une étoile) ; un appui sur la note active remet à « non noté ».
+- Note : de ½ à 5 étoiles, par demi-étoile (appui sur la moitié gauche ou droite d'une étoile, ou glissement de gauche à droite) ; un appui sur la note active remet à « non noté ».
 - Appréciation et note indépendantes et facultatives.
 
 ## Liste, tri et filtres

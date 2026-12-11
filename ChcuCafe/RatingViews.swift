@@ -27,24 +27,43 @@ struct AppreciationPicker: View {
 
 /// Note de ½ à 5 étoiles, par demi-étoile. `rating` est exprimé en demi-étoiles (1 à 10), nil si non noté.
 /// Un appui sur la moitié gauche d'une étoile donne une demi-étoile en plus, sur la moitié droite une étoile
-/// entière ; un appui sur la note active remet à « non noté ».
+/// entière ; en faisant glisser le doigt (ou la souris) de gauche à droite, les étoiles se remplissent.
+/// Un simple appui sur la note active remet à « non noté ».
 struct StarRating: View {
     @Binding var rating: Int?
 
+    @State private var ratingAtStart: Int?
+    @State private var dragging = false
+
+    private let starWidth: CGFloat = 30
+    private let spacing: CGFloat = 4
+
     var body: some View {
-        HStack(spacing: 6) {
+        HStack(spacing: spacing) {
             ForEach(1...5, id: \.self) { star in
                 Image(systemName: symbol(for: star))
                     .font(.title2)
                     .foregroundStyle((rating ?? 0) >= 2 * star - 1 ? Color.yellow : Color.secondary)
-                    .overlay {
-                        HStack(spacing: 0) {
-                            tapZone(value: 2 * star - 1)
-                            tapZone(value: 2 * star)
-                        }
-                    }
+                    .frame(width: starWidth)
             }
         }
+        .contentShape(Rectangle())
+        .gesture(
+            DragGesture(minimumDistance: 0)
+                .onChanged { drag in
+                    if !dragging {
+                        dragging = true
+                        ratingAtStart = rating
+                    }
+                    rating = halves(at: drag.location.x)
+                }
+                .onEnded { drag in
+                    let value = halves(at: drag.location.x)
+                    let isTap = abs(drag.translation.width) < 4
+                    rating = (isTap && ratingAtStart == value) ? nil : value
+                    dragging = false
+                }
+        )
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("Note"))
         .accessibilityValue(rating.map { Text("\(starsText(halves: $0)) sur 5") } ?? Text("Non noté"))
@@ -58,10 +77,13 @@ struct StarRating: View {
         }
     }
 
-    private func tapZone(value: Int) -> some View {
-        Color.clear
-            .contentShape(Rectangle())
-            .onTapGesture { rating = (rating == value) ? nil : value }
+    /// Note, en demi-étoiles (1 à 10), correspondant à une position horizontale dans la rangée d'étoiles.
+    private func halves(at x: CGFloat) -> Int {
+        guard x > 0 else { return 1 }
+        let cell = starWidth + spacing
+        let star = min(Int(x / cell), 4)
+        let inStar = x - CGFloat(star) * cell
+        return inStar < starWidth / 2 ? 2 * star + 1 : 2 * star + 2
     }
 
     private func symbol(for star: Int) -> String {
