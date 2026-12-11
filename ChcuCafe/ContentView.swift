@@ -30,17 +30,18 @@ struct ContentView: View {
                 }
             }
             .navigationTitle("Cafés")
-            .toolbar {
-                ToolbarItem {
-                    Button("Ajouter", systemImage: "plus", action: addCoffee)
-                        .keyboardShortcut("n", modifiers: .command)
-                }
-            }
         } detail: {
             if let coffee = selection {
                 Text(coffee.name).font(.title)
             } else {
                 ContentUnavailableView("Aucun café sélectionné", systemImage: "cup.and.saucer")
+            }
+        }
+        // Barre d'outils posée sur l'ensemble de la fenêtre, pour que le + reste visible sur Mac.
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                Button("Ajouter", systemImage: "plus", action: addCoffee)
+                    .keyboardShortcut("n", modifiers: .command)
             }
         }
     }
