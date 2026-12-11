@@ -24,6 +24,13 @@ struct CoffeeDetailView: View {
                 SuggestionField(title: "Origine", text: optional($coffee.origin), suggestions: originSuggestions)
             }
 
+            Section("Photos") {
+                HStack(alignment: .top, spacing: 16) {
+                    PhotoSlot(coffee: coffee, side: .front)
+                    PhotoSlot(coffee: coffee, side: .back)
+                }
+            }
+
             Section {
                 Picker("Torréfaction", selection: $coffee.roast) {
                     Text("Non précisée").tag(Roast?.none)

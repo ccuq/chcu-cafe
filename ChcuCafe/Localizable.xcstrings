@@ -1,12 +1,120 @@
 {
   "sourceLanguage" : "fr",
   "strings" : {
-    "Aucun café" : { },
-    "Aucun café sélectionné" : { },
-    "Ajouter" : { },
-    "Ajoutez un café avec le bouton +." : { },
-    "Cafés" : { },
-    "Nouveau café" : { }
+    "« %@ » sera supprimé sur tous vos appareils." : {
+
+    },
+    "%lld" : {
+
+    },
+    "%lld sur 5" : {
+
+    },
+    "À éviter" : {
+
+    },
+    "À racheter" : {
+
+    },
+    "Ajouté le" : {
+
+    },
+    "Ajouter" : {
+
+    },
+    "Ajoutez un café avec le bouton +." : {
+
+    },
+    "Appréciation" : {
+
+    },
+    "Arabica" : {
+
+    },
+    "Assemblage" : {
+
+    },
+    "Aucun café" : {
+
+    },
+    "Aucun café sélectionné" : {
+
+    },
+    "Bof" : {
+
+    },
+    "Cafés" : {
+
+    },
+    "Claire" : {
+
+    },
+    "Commentaire" : {
+
+    },
+    "Décaféiné" : {
+
+    },
+    "Échelle du paquet (ex. 12)" : {
+
+    },
+    "Foncée" : {
+
+    },
+    "Intensité du paquet" : {
+
+    },
+    "Mélange" : {
+
+    },
+    "Moyenne" : {
+
+    },
+    "Nom" : {
+
+    },
+    "Non noté" : {
+
+    },
+    "Non précisé" : {
+
+    },
+    "Non précisée" : {
+
+    },
+    "Note" : {
+
+    },
+    "Nouveau café" : {
+
+    },
+    "Origine" : {
+
+    },
+    "Robusta" : {
+
+    },
+    "Sans nom" : {
+
+    },
+    "Supprimer" : {
+
+    },
+    "Supprimer ce café" : {
+
+    },
+    "Supprimer ce café ?" : {
+
+    },
+    "Torréfacteur" : {
+
+    },
+    "Torréfaction" : {
+
+    },
+    "Type" : {
+
+    }
   },
   "version" : "1.0"
 }

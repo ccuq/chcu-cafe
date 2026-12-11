@@ -57,6 +57,8 @@ final class Coffee {
     var intensityScale: Int?
     @Attribute(.externalStorage) var frontPhoto: Data?
     @Attribute(.externalStorage) var backPhoto: Data?
+    /// Petite vignette du recto (environ 240 px), pour la liste.
+    var frontThumbnail: Data?
     var appreciationRaw: String?
     /// Note de 1 à 5, nil si non noté.
     var rating: Int?

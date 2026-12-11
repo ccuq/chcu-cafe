@@ -30,7 +30,7 @@ Détail dans [docs/installation.md](docs/installation.md).
 
 ## État
 
-Squelette du projet : cible multiplateforme, modèle de données compatible CloudKit, liste et fiche vides. Les écrans du cahier des charges V1 restent à écrire.
+Fiche café complète (saisie, photos recto et verso, appréciation, note, suppression) et liste. Restent à faire pour la V1 : tri, filtres, intensité affichée « 8/12 » et Réglages (état d'iCloud).
 
 ## Licence
 
