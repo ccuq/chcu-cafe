@@ -28,7 +28,7 @@ Seul le nom est obligatoire ; tout le reste peut être complété plus tard. Cr�
 | Photo recto | Appareil photo ou Photos | Facultative |
 | Photo verso | Appareil photo ou Photos | Facultative |
 | Appréciation | Trois visages | Voir ci-dessous |
-| Note | 1 à 5 étoiles | Facultative |
+| Note | ½ à 5 étoiles, par demi-étoile | Facultative |
 | Commentaire | Texte libre multiligne | Impressions, réglages machine, etc. |
 | Date d'ajout | Automatique | Non modifiable |
 
@@ -41,7 +41,7 @@ Photos :
 ## Appréciation et note
 - Appréciation : trois visages, un seul actif, un nouvel appui le désélectionne : souriant en vert (à racheter), neutre en orange (bof), triste en rouge (à éviter).
 - Visages en SF Symbols ou dessinés pour l'appli, pas d'émojis.
-- Note : 1 à 5 étoiles ; un appui sur l'étoile active remet à « non noté ».
+- Note : de ½ à 5 étoiles, par demi-étoile (appui sur la moitié gauche ou droite d'une étoile) ; un appui sur la note active remet à « non noté ».
 - Appréciation et note indépendantes et facultatives.
 
 ## Liste, tri et filtres

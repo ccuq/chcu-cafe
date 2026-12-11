@@ -60,7 +60,7 @@ final class Coffee {
     /// Petite vignette du recto (environ 240 px), pour la liste.
     var frontThumbnail: Data?
     var appreciationRaw: String?
-    /// Note de 1 à 5, nil si non noté.
+    /// Note en demi-étoiles : de 1 (½ étoile) à 10 (5 étoiles), nil si non noté.
     var rating: Int?
     var comment: String = ""
     var createdAt: Date = Date()
