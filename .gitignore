@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+
+# Xcode
+xcuserdata/
+DerivedData/
+*.xcuserstate
+build/
+
+# Swift Package Manager
+.swiftpm/
+.build/
+
+# Projet Xcode généré par XcodeGen (`xcodegen`) : seul project.yml est suivi
+ChcuCafe.xcodeproj/
+ChcuCafe/Info.plist
+ChcuCafe/ChcuCafe.entitlements

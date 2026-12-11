@@ -1,0 +1,12 @@
+{
+  "sourceLanguage" : "fr",
+  "strings" : {
+    "Aucun café" : { },
+    "Aucun café sélectionné" : { },
+    "Ajouter" : { },
+    "Ajoutez un café avec le bouton +." : { },
+    "Cafés" : { },
+    "Nouveau café" : { }
+  },
+  "version" : "1.0"
+}
