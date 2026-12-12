@@ -7,13 +7,22 @@
     "%@ sur 5" : {
 
     },
+    "%lld" : {
+
+    },
     "%lld sur 5" : {
 
     },
     "À éviter" : {
 
     },
+    "À propos" : {
+
+    },
     "À racheter" : {
+
+    },
+    "Active" : {
 
     },
     "Ajouté le" : {
@@ -37,13 +46,25 @@
     "Aucun café" : {
 
     },
+    "Aucun café ne correspond aux filtres." : {
+
+    },
     "Aucun café sélectionné" : {
+
+    },
+    "Aucun compte iCloud" : {
+
+    },
+    "Aucun résultat" : {
 
     },
     "Bof" : {
 
     },
     "Cafés" : {
+
+    },
+    "Cafés enregistrés" : {
 
     },
     "Cette image n'a pas pu être lue." : {
@@ -61,19 +82,46 @@
     "Commentaire" : {
 
     },
+    "Compte iCloud" : {
+
+    },
+    "Connecté" : {
+
+    },
     "Décaféiné" : {
 
     },
     "Échelle du paquet (ex. 12)" : {
 
     },
+    "Effacer les filtres" : {
+
+    },
     "Fermer" : {
+
+    },
+    "Filtres" : {
 
     },
     "Foncée" : {
 
     },
+    "iCloud n'est pas disponible : l'appli continue en local, et la synchronisation reprendra dès que iCloud sera de nouveau accessible." : {
+
+    },
+    "Inconnu" : {
+
+    },
+    "Indéterminé" : {
+
+    },
+    "Indisponible" : {
+
+    },
     "Intensité du paquet" : {
+
+    },
+    "La synchronisation n'a pas pu démarrer : les cafés sont enregistrés uniquement sur cet appareil." : {
 
     },
     "Mélange" : {
@@ -86,6 +134,9 @@
 
     },
     "Nom" : {
+
+    },
+    "Non décaféiné" : {
 
     },
     "Non noté" : {
@@ -121,6 +172,12 @@
     "Recto" : {
 
     },
+    "Réglages" : {
+
+    },
+    "Restreint" : {
+
+    },
     "Retirer la photo" : {
 
     },
@@ -139,13 +196,37 @@
     "Supprimer ce café ?" : {
 
     },
+    "Synchronisation" : {
+
+    },
+    "Synchronisation iCloud" : {
+
+    },
+    "Temporairement indisponible" : {
+
+    },
     "Torréfacteur" : {
 
     },
     "Torréfaction" : {
 
     },
+    "Tout effacer" : {
+
+    },
+    "Tri" : {
+
+    },
+    "Trier" : {
+
+    },
     "Type" : {
+
+    },
+    "Vérification…" : {
+
+    },
+    "Version" : {
 
     },
     "Verso" : {

@@ -30,6 +30,34 @@ struct ContentView: View {
         return coffees.first { $0.persistentModelID == selection.persistentModelID }
     }
 
+    /// Réglages, tri, filtres et ajout.
+    @ToolbarContentBuilder
+    private var toolbarContent: some ToolbarContent {
+        ToolbarItem(placement: .navigation) {
+            Button("Réglages", systemImage: "gearshape") { showSettings = true }
+        }
+        ToolbarItemGroup(placement: .primaryAction) {
+            Menu {
+                Picker("Tri", selection: $sortOption) {
+                    ForEach(SortOption.allCases) { option in
+                        Text(option.label).tag(option)
+                    }
+                }
+                .pickerStyle(.inline)
+            } label: {
+                Label("Trier", systemImage: "arrow.up.arrow.down")
+            }
+            Button(
+                "Filtres",
+                systemImage: filter.isActive
+                    ? "line.3.horizontal.decrease.circle.fill"
+                    : "line.3.horizontal.decrease.circle"
+            ) { showFilters = true }
+            Button("Ajouter", systemImage: "plus", action: addCoffee)
+                .keyboardShortcut("n", modifiers: .command)
+        }
+    }
+
     var body: some View {
         NavigationSplitView {
             List(displayedCoffees, selection: $selection) { coffee in
@@ -67,6 +95,10 @@ struct ContentView: View {
                 }
             }
             .navigationTitle("Cafés")
+            #if os(iOS)
+            // Sur iPhone, les boutons doivent être rattachés à la liste (la barre d'outils de la fenêtre n'y apparaît pas).
+            .toolbar { toolbarContent }
+            #endif
         } detail: {
             if let coffee = selectedCoffee {
                 CoffeeDetailView(coffee: coffee) { coffeeToDelete = coffee }
@@ -74,32 +106,10 @@ struct ContentView: View {
                 ContentUnavailableView("Aucun café sélectionné", systemImage: "cup.and.saucer")
             }
         }
-        // Barre d'outils posée sur l'ensemble de la fenêtre, pour que les boutons restent visibles sur Mac.
-        .toolbar {
-            ToolbarItem(placement: .navigation) {
-                Button("Réglages", systemImage: "gearshape") { showSettings = true }
-            }
-            ToolbarItemGroup(placement: .primaryAction) {
-                Menu {
-                    Picker("Tri", selection: $sortOption) {
-                        ForEach(SortOption.allCases) { option in
-                            Text(option.label).tag(option)
-                        }
-                    }
-                    .pickerStyle(.inline)
-                } label: {
-                    Label("Trier", systemImage: "arrow.up.arrow.down")
-                }
-                Button(
-                    "Filtres",
-                    systemImage: filter.isActive
-                        ? "line.3.horizontal.decrease.circle.fill"
-                        : "line.3.horizontal.decrease.circle"
-                ) { showFilters = true }
-                Button("Ajouter", systemImage: "plus", action: addCoffee)
-                    .keyboardShortcut("n", modifiers: .command)
-            }
-        }
+        #if os(macOS)
+        // Sur Mac, la barre d'outils posée sur la fenêtre entière garde les boutons visibles.
+        .toolbar { toolbarContent }
+        #endif
         .sheet(isPresented: $showFilters) {
             FilterSheet(filter: $filter, origins: originValues)
         }
