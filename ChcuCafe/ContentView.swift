@@ -14,6 +14,7 @@ struct ContentView: View {
     @State private var coffeeToDelete: Coffee?
     @State private var showFilters = false
     @State private var showSettings = false
+    @State private var showNewCoffee = false
 
     private var displayedCoffees: [Coffee] {
         sortOption.sorted(coffees.filter(filter.matches))
@@ -53,7 +54,7 @@ struct ContentView: View {
                     ? "line.3.horizontal.decrease.circle.fill"
                     : "line.3.horizontal.decrease.circle"
             ) { showFilters = true }
-            Button("Ajouter", systemImage: "plus", action: addCoffee)
+            Button("Ajouter", systemImage: "plus") { showNewCoffee = true }
                 .keyboardShortcut("n", modifiers: .command)
         }
     }
@@ -113,6 +114,12 @@ struct ContentView: View {
         .sheet(isPresented: $showFilters) {
             FilterSheet(filter: $filter, origins: originValues)
         }
+        .sheet(isPresented: $showNewCoffee) {
+            NewCoffeeSheet { coffee in
+                context.insert(coffee)
+                selection = coffee
+            }
+        }
         .sheet(isPresented: $showSettings) {
             SettingsSheet(iCloudActive: iCloudActive)
         }
@@ -137,12 +144,6 @@ struct ContentView: View {
         } message: { coffee in
             Text("« \(coffee.name) » sera supprimé sur tous vos appareils.")
         }
-    }
-
-    private func addCoffee() {
-        let coffee = Coffee(name: String(localized: "Nouveau café"))
-        context.insert(coffee)
-        selection = coffee
     }
 
     private func delete(_ coffee: Coffee) {

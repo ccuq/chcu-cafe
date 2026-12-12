@@ -14,7 +14,7 @@ CHCU café (nom provisoire) garde la trace des cafés en grain testés avec la n
 - Installation sur ses propres appareils via Xcode, sans publication sur l'App Store en V1.
 
 ## Fiche café
-Seul le nom est obligatoire ; tout le reste peut être complété plus tard. Création depuis la liste (bouton +), modification à tout moment, suppression après confirmation.
+Seul le nom est obligatoire ; tout le reste peut être complété plus tard. Création depuis la liste (bouton +) dans une feuille avec Annuler et Valider : le café n'est enregistré qu'à la validation, et le nom est alors obligatoire. Modification à tout moment, suppression après confirmation.
 
 | Champ | Saisie | Remarques |
 | --- | --- | --- |

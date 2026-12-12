@@ -4,7 +4,10 @@ import SwiftUI
 /// Fiche d'un café : tous les champs sont modifiables à tout moment, seul le nom est obligatoire.
 struct CoffeeDetailView: View {
     @Bindable var coffee: Coffee
-    let requestDelete: () -> Void
+    /// Suppression avec confirmation ; `nil` à la création (rien à supprimer encore).
+    let requestDelete: (() -> Void)?
+    /// Fiche en cours de création (feuille « Nouveau café »).
+    var isNew = false
 
     @Query private var allCoffees: [Coffee]
 
@@ -61,12 +64,19 @@ struct CoffeeDetailView: View {
                 }
             }
 
-            Section {
-                Button("Supprimer ce café", role: .destructive, action: requestDelete)
+            if let requestDelete {
+                Section {
+                    Button("Supprimer ce café", role: .destructive, action: requestDelete)
+                }
             }
         }
         .formStyle(.grouped)
-        .navigationTitle(coffee.name.isEmpty ? String(localized: "Sans nom") : coffee.name)
+        .navigationTitle(title)
+    }
+
+    private var title: String {
+        if !coffee.name.isEmpty { return coffee.name }
+        return isNew ? String(localized: "Nouveau café") : String(localized: "Sans nom")
     }
 
     /// Texte facultatif : une saisie vide remet la valeur à « non renseigné ».
