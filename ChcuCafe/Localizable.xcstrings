@@ -34,6 +34,9 @@
     "Ajoutez un café avec le bouton +." : {
 
     },
+    "Annuler" : {
+
+    },
     "Appréciation" : {
 
     },
@@ -221,6 +224,9 @@
 
     },
     "Type" : {
+
+    },
+    "Valider" : {
 
     },
     "Vérification…" : {
