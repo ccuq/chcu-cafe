@@ -2,13 +2,17 @@
 
 Appli iPhone et Mac pour garder la trace des cafés en grain testés avec la machine à café : fiche par café (torréfacteur, origine, photos du paquet, appréciation, note, commentaire), liste triable et filtrable, mêmes données des deux côtés grâce à iCloud.
 
-Le détail fonctionnel est dans [docs/cahier-des-charges-v1.md](docs/cahier-des-charges-v1.md).
+## État
+
+Version fonctionnelle sur iPhone et sur Mac : fiche complète, photos, tri, filtres et Réglages. Fonctions détaillées et évolutions prévues : [cahier des charges](docs/cahier-des-charges-v1.md).
+
+## Démarrer
+
+Suivre [docs/installation.md](docs/installation.md).
 
 ## Technique
 
-- Swift et SwiftUI, une seule cible multiplateforme (iOS 27 et macOS 27, appli Mac native).
-- SwiftData, synchronisé par CloudKit dans la base privée iCloud de l'utilisateur.
-- Identifiant d'appli `fr.chcu.chcucafe`, conteneur iCloud `iCloud.fr.chcu.chcucafe`.
+Swift, SwiftUI et SwiftData synchronisé par CloudKit, une seule cible pour iOS 27 et macOS 27.
 
 ## Structure
 
@@ -16,21 +20,6 @@ Le détail fonctionnel est dans [docs/cahier-des-charges-v1.md](docs/cahier-des-
 - `ChcuCafe/` : code SwiftUI, modèle SwiftData, String Catalog et assets.
 - `design/` : source de l'icône.
 - `docs/` : cahier des charges et installation.
-
-## Démarrer
-
-```sh
-brew install xcodegen
-export CHCUCAFE_TEAM=XXXXXXXXXX   # identifiant de l'équipe Apple Developer
-xcodegen
-open ChcuCafe.xcodeproj
-```
-
-Détail dans [docs/installation.md](docs/installation.md).
-
-## État
-
-Version fonctionnelle sur iPhone et sur Mac : fiche café complète (saisie, photos recto et verso, appréciation, note par demi-étoile, suppression), liste avec tri et filtres, Réglages (état d'iCloud). L'affichage de l'intensité sous la forme « 8/12 » est prévu dans une version ultérieure.
 
 ## Licence
 
